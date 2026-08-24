@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stickman Duel - Arrow Battle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            touch-action: none;
+            user-select: none;
+        }
+        
+        body {
+            background: #1a1a2e;
+            overflow: hidden;
+            font-family: 'Arial Black', Arial, sans-serif;
+        }
+        
+        #gameCanvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #ui {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .health-bar {
+            position: absolute;
+            top: 20px;
+            width: 200px;
+            height: 30px;
+            background: rgba(0,0,0,0.5);
+            border: 3px solid #fff;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .health-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        #p1-health {
+            left: 20px;
+        }
+        
+        #p1-health .health-fill {
+            background: linear-gradient(90deg, #ff6b6b, #ee5a5a);
+            width: 100%;
+        }
+        
+        #p2-health {
+            right: 20px;
+        }
+        
+        #p2-health .health-fill {
+            background: linear-gradient(90deg, #4ecdc4, #44a08d);
+            width: 100%;
+        }
+        
+        .player-name {
+            position: absolute;
+            color: #fff;
+            font-size: 14px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        #p1-name {
+            left: 20px;
+            top: 55px;
+        }
+        
+        #p2-name {
+            right: 20px;
+            top: 55px;
+        }
+        
+        #menu, #gameOver {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            pointer-events: auto;
+            z-index: 100;
+        }
+        
+        #gameOver {
+            display: none;
+        }
+        
+        h1 {
+            color: #fff;
+            font-size: 48px;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.8);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a5a);
+            border: none;
+            color: #fff;
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .arrow-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px;
+        }
+        
+        .arrow-btn {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #fff;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .arrow-btn.selected {
+            background: rgba(255,255,255,0.3);
+            border-color: #ff6b6b;
+        }
+        
+        #roomId {
+            color: #fff;
+            font-size: 18px;
+            margin: 20px;
+        }
+        
+        .controls-hint {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    
+    <div id="ui">
+        <div id="p1-health" class="health-bar">
+            <div class="health-fill"></div>
+        </div>
+        <div id="p2-health" class="health-bar">
+            <div class="health-fill"></div>
+        </div>
+        <div id="p1-name" class="player-name">PLAYER 1</div>
+        <div id="p2-name" class="player-name">PLAYER 2</div>
+    </div>
+    
+    <div id="menu">
+        <h1>🏹 STICKMAN DUEL 🏹</h1>
+        <button class="btn" onclick="startLocalGame()">LOCAL PVP</button>
+        <button class="btn" onclick="createRoom()">CREATE ROOM</button>
+        <button class="btn" onclick="joinRoom()">JOIN ROOM</button>
+        <div id="roomId"></div>
+        <div class="controls-hint">
+            Player 1: WASD + Space to shoot<br>
+            Player 2: Arrows + Enter to shoot<br>
+            Mobile: Touch controls enabled
+        </div>
+    </div>
+    
+    <div id="gameOver">
+        <h1 id="winnerText">PLAYER 1 WINS!</h1>
+        <button class="btn" onclick="resetGame()">PLAY AGAIN</button>
+        <button class="btn" onclick="showMenu()">MENU</button>
+    </div>
+
+    <script src="src/game.js"></script>
+</body>
+</html>
